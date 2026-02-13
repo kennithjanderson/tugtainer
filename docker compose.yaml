@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  tugtainer:
+    image: ghcr.io/quenary/tugtainer:latest
+    container_name: tugtainer
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    environment:
+      - TZ=America/Chicago
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - TUGTAINER_DOCKER_HOST=unix:///var/run/docker.sock
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /opt/docker/media/tugtainer:/tugtainer
